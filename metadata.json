@@ -1,0 +1,8 @@
+{
+  "name": "Churqui Amarillo",
+  "description": "Gestión financiera integral para agricultura, inversiones y gastos personales con seguimiento de socios y rentabilidad.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
