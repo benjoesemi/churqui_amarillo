@@ -65,7 +65,8 @@ export const INITIAL_DEBTS: Debt[] = [
     amount: 5000,
     interestRate: 1.5,
     description: 'Préstamo Libre Inversión',
-    startDate: '2024-01-01'
+    startDate: '2024-01-01',
+    paymentDay: 5 // Default payment day
   }
 ];
 

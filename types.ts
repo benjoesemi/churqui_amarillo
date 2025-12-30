@@ -93,6 +93,7 @@ export interface Debt {
   interestRate: number; // Monthly percentage
   description: string;
   startDate: string;
+  paymentDay: number; // Day of the month (1-31) when payment is due
 }
 
 export type ViewState = 'DASHBOARD' | 'TRANSACTIONS' | 'PROJECTS' | 'PROJECT_DETAIL' | 'DEBTS' | 'AI_ADVISOR';

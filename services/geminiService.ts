@@ -1,7 +1,16 @@
 import { GoogleGenAI } from "@google/genai";
 import { Transaction, Project, ProjectFinancials, ActivityLog } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Helper function to initialize AI only when needed.
+// This prevents the app from crashing on load if process.env.API_KEY is undefined.
+const getAiInstance = () => {
+  const apiKey = process.env.API_KEY;
+  if (!apiKey) {
+    console.warn("API Key no encontrada en process.env.API_KEY");
+    return null;
+  }
+  return new GoogleGenAI({ apiKey });
+};
 
 export const getFinancialAdvice = async (
   transactions: Transaction[],
@@ -9,6 +18,11 @@ export const getFinancialAdvice = async (
   projectFinancials: Record<string, ProjectFinancials>
 ): Promise<string> => {
   try {
+    const ai = getAiInstance();
+    if (!ai) {
+      return "⚠️ Error: No se detectó la API Key. Por favor configura la variable de entorno 'API_KEY' en el panel de Vercel.";
+    }
+
     const summary = JSON.stringify({
       recent_transactions_count: transactions.length,
       active_projects: projects.map(p => p.name),
@@ -44,6 +58,9 @@ export const getFinancialAdvice = async (
 
 export const categorizeTransactionAI = async (description: string): Promise<string> => {
   try {
+    const ai = getAiInstance();
+    if (!ai) return "Otros"; // Fallback silencioso si no hay API Key
+
     const prompt = `
       Categoriza esta transacción financiera en una de estas categorías: 
       [Salario, Trading Cripto, Airbnb, Familiares, Personales, Agricultura, Inversión, Pago Deuda].
@@ -67,6 +84,11 @@ export const analyzeCropLearningCurve = async (
   activities: ActivityLog[]
 ): Promise<string> => {
   try {
+    const ai = getAiInstance();
+    if (!ai) {
+      return "⚠️ Error: Configura tu API KEY en Vercel para ver el análisis.";
+    }
+
     const data = JSON.stringify({
       project_name: project.name,
       variety: project.variety,
